@@ -18,6 +18,6 @@
 
   - 테스트 앱은 문제없이 돌아가며 아래와 같은 모습으로 나옴
 
-![](project-v/test2.png)
+![](https://github.com/hereforu/project-v/blob/master/test1.png)
 
   (reference page : https://developers.google.com/vr/android/get-started)
