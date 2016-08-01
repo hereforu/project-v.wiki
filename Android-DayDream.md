@@ -18,6 +18,6 @@
 
   - 테스트 앱은 문제없이 돌아가며 아래와 같은 모습으로 나옴
 
-![](https://github.com/hereforu/project-v/blob/master/test1.png | height = 100px | width = 100px)
+![](https://github.com/hereforu/project-v/blob/master/test1.png | height = 100px)
 
   (reference page : https://developers.google.com/vr/android/get-started)
