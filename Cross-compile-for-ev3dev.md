@@ -43,3 +43,4 @@ ev3dev-docker-docker.bintray.io/debian-jessie-armel-cross   latest              
  나오면 성공!
 
 * 편의를 위해 `docker tag ev3dev-docker-docker.bintray.io/debian-jessie-armel-cross ev3cc`로 image에 짧은 이름을 준다
+* 내일 하자...
