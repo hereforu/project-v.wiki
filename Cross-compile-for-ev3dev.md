@@ -9,6 +9,31 @@
 Tutorial [Using Brickstrap to Cross-Compile](http://www.ev3dev.org/docs/tutorials/using-brickstrap-to-cross-compile/)에서 시키는대로 따라가보자.
 ubuntu 최신 버전을 설치하면 `sudo update-guestfs-appliance` 에서 실패하고,
 ubuntu 14.04를 설치해서 진행하면 `sudo update-guestfs-appliance`은 성공하나 `brickstrap -p ev3dev-jessie -c ev3 create-rootfs`이거 한 10분 설치하다가 막판에 fail 몇 개가 나오고 `brickstrap -p ev3dev-jessie -c ev3 shell` mount에 실패하게 된다.
+> 잘 안되니...아예 시작하질 말자!
 
 ## <a name="docker"></a>docker로 해보기 
-    
+개발 환경을 배포하는데 docker 만한 놈이 없을텐데, 왜 docker image를 만들어 배포하지 않을까? 라는 생각을 하고 있었는데...드디어 배포가 되었다. 
+Windows home edition에 docker toolbox를 설치해도 어짜피 virtual box에서 돌아가니,
+virtual box에 linux를 깔던 linux mahcine을 하나 만들든 linux 환경에서 시작해보자.
+
+***
+
+* Oracle virtual box를 설치하고 
+*  ubuntu를 설치한다. (UI는 필요 없으니 [ubuntu server](http://www.ubuntu.com/download/server)를 설치하자)
+*  ubuntu 설치가 완료되면 [docker 설치 가이드](https://docs.docker.com/engine/installation/linux/ubuntulinux/)를 참고하여 docker를 설치한다. Create a Docker group까지 완료하여 sudo 붙이지 않고도 docker를 run 시킬 수 있도록 하자
+*  이제 ev3dev image를 땡겨 오자
+
+> `docker pull ev3dev-docker-docker.bintray.io/debian-jessie-armel-cross`
+
+> ###### _The armel architecture supports the ARMv4 instruction set, The armhf architecture supports ARMv7 platform, and more, it adds direct hardware floating-point support_
+
+> HW에 맞는 image를 땡겨 온다. 현재 올라가 있는 이미지는 아래와 같다
+> ```
+docker pull ev3dev-docker-docker.bintray.io/debian-jessie-armel-cross
+docker pull ev3dev-docker-docker.bintray.io/debian-jessie-armhf-cross
+docker pull ev3dev-docker-docker.bintray.io/raspbian-jessie-armhf-cross
+```
+
+*  `docker images`를 통해 image가 제대로 설치되어 있는지 확인한다
+
+> `ev3dev-docker-docker.bintray.io/debian-jessie-armel-cross   latest              23df0b5e9723        6 days ago          1.51` 나오면 성공!
