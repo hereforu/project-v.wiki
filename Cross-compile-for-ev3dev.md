@@ -36,4 +36,10 @@ docker pull ev3dev-docker-docker.bintray.io/raspbian-jessie-armhf-cross
 
 *  `docker images`를 통해 image가 제대로 설치되어 있는지 확인한다
 
-> `ev3dev-docker-docker.bintray.io/debian-jessie-armel-cross   latest              23df0b5e9723        6 days ago          1.51` 나오면 성공!
+> ```
+REPOSITORY                                                  TAG                 IMAGE ID            CREATED             SIZE
+ev3dev-docker-docker.bintray.io/debian-jessie-armel-cross   latest              23df0b5e9723        6 days ago          1.51
+```
+ 나오면 성공!
+
+* 편의를 위해 `docker tag ev3dev-docker-docker.bintray.io/debian-jessie-armel-cross ev3cc`로 image에 짧은 이름을 준다
