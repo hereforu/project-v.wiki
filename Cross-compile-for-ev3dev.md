@@ -49,7 +49,10 @@ ev3dev-docker-docker.bintray.io/debian-jessie-armel-cross   latest              
 
 고맙게도 C++ build를 위한 makefile은 이미 준비되어 있다. 여기서부터 시작해보자.
 * `mkdir cpp_template` 으로 project를 위한 폴더를 생성하고 `cd cpp_template`로 해당 폴더로 이동 (폴더 이름은 맘대로)
-* 이제 고마우신 분이 올린 C++ binding code를 받는다. `git clone https://github.com/ddemidov/ev3dev-lang-cpp` 
+* 이제 고마우신 분이 올린 C++ binding code를 받는다. 
+
+>`git clone https://github.com/ddemidov/ev3dev-lang-cpp` 
+
 * `mkdir cpp_build`로 build 결과가 저장될 폴더를 만든다. `ls -al`로 아래와 같은 상황인지 확인하자.
 
 >```
