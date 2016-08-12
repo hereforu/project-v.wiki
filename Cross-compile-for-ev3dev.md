@@ -73,4 +73,4 @@ drwxrwxr-x 7 jason jason 4096 Aug 12 09:31 ev3dev-lang-cpp
 
 * 성공적으로 수행되면 요런 prompt가 생긴다. `compiler@9bc46ec67662:~$`
 * `compiler@9bc46ec67662:~$ cd /build` build 폴더로 이동한다
-
+* to be continued...
