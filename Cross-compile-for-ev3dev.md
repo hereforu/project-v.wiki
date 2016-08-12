@@ -43,4 +43,34 @@ ev3dev-docker-docker.bintray.io/debian-jessie-armel-cross   latest              
  나오면 성공!
 
 * 편의를 위해 `docker tag ev3dev-docker-docker.bintray.io/debian-jessie-armel-cross ev3cc`로 image에 짧은 이름을 준다
-* 내일 하자...
+* 환경은 준비되었으니 이제 build를 해보자.
+
+***
+
+고맙게도 C++ build를 위한 makefile은 이미 준비되어 있다. 여기서부터 시작해보자.
+* `mkdir cpp_template` 으로 project를 위한 폴더를 생성하고 `cd cpp_template`로 해당 폴더로 이동 (폴더 이름은 맘대로)
+* 이제 고마우신 분이 올린 C++ binding code를 받는다. `git clone https://github.com/ddemidov/ev3dev-lang-cpp` 
+* `mkdir cpp_build`로 build 결과가 저장될 폴더를 만든다. `ls -al`로 아래와 같은 상황인지 확인하자.
+
+>```
+drwxrwxr-x 4 jason jason 4096 Aug 12 09:33 .
+drwxr-xr-x 9 jason jason 4096 Aug 12 09:29 ..
+drwxrwxr-x 2 jason jason 4096 Aug 12 09:33 build
+drwxrwxr-x 7 jason jason 4096 Aug 12 09:31 ev3dev-lang-cpp
+```
+
+* guide 문서에 있는대로 설치한 docker image를 run 시키자
+
+>```
+ docker run --rm -it -v /home/jason/cpp_template/ev3dev-lang-cpp/:/src -v /home/jason/cpp_template//build/:/build ev3cc
+```
+> ###### run: _means we are running a new container_
+> ###### --rm: _indicates that we want to throw away the container when we are done. If you don’t do this, docker saves a new container from each run command, which takes up space on your hard drive_
+> ###### -it: _is two options, it means “interactive” and “tty”. This will let us use the command prompt inside of the container_
+> ###### -v: _<host-path>:<container-path> lets us use a directory from our host computer inside of the container_
+> ###### ev3cc: _is the name of the docker image we are using_
+> 혹시 `exec format error`가 발생하면 `-entrypoint="/bin/bash` option을 준다
+
+* 성공적으로 수행되면 요런 prompt가 생긴다. `compiler@9bc46ec67662:~$`
+* `compiler@9bc46ec67662:~$ cd /build` build 폴더로 이동한다
+
