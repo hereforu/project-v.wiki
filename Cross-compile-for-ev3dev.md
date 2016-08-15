@@ -1,5 +1,6 @@
 1. [brickstrap으로 해보기](https://github.com/hereforu/project-v/wiki/Cross-compile-for-ev3dev#brickstrap)
 1. [docker로 해보기](https://github.com/hereforu/project-v/wiki/Cross-compile-for-ev3dev#docker)
+1. [machine에서 실행시키기](https://github.com/hereforu/project-v/wiki/Cross-compile-for-ev3dev#execution)
 
 ## <a name="brickstrap"></a>brickstrap으로 해보기 
 일주일전만해도 docker image가 올라오지 않아서 선택의 여지가 없었다. 물론 다른 방법이 없는 것은 아니다.
@@ -76,4 +77,26 @@ drwxrwxr-x 7 jason jason 4096 Aug 12 09:31 ev3dev-lang-cpp
 
 * 성공적으로 수행되면 요런 prompt가 생긴다. `compiler@9bc46ec67662:~$`
 * `compiler@9bc46ec67662:~$ cd /build` build 폴더로 이동한다
-* to be continued...
+* tutorial에 따르면 build 속도를 위해 `/opt/gcc-linaro-5.3-2016.02-x86_64_arm-linux-gnueabi/bin/arm-linux-gnueabi-gcc`를 사용하는 것이 좋다!라고 되어있다. 하지만 이걸 사용하면 run-time시에 glibcxx version 문제로 실행이 안된다. ev3 machine의 '/usr/lib/arm-linux-gnueabi/libstdc++.so.6'를 보면 `GLIBCXX_3.4.20`가 최고인데 `/opt/gcc-linaro-5.3-2016.02-x86_64_arm-linux-gnueabi/bin/arm-linux-gnueabi-gcc`로 빌드하면 `GLIBCXX_3.4.21`을 요청하기 때문이다. update하고 link 걸어 줌 될 것 같은데...일단 요거 안써도 돌아가므로 다음 기회에 하도록 하자.
+* `cmake /src -DEV3DEV_PLATFORM=EV3` (Raspberry-pi 일경우는 `EV3` 대신 `RPI`를 사용하자)
+* `make`하면 실행할 수 있는 파일들이 생성된다!
+
+>```
+compiler@4b3f89a6a09b:/build/demos$ ls -al
+total 8521
+drwxrwxrwx 1 root root    4096 Aug 15  2016 .
+drwxrwxrwx 1 root root    4096 Aug 14 13:47 ..
+drwxrwxrwx 1 root root    4096 Aug 14 13:47 CMakeFiles
+-rwxrwxrwx 1 root root     235 Aug 14 13:47 CTestTestfile.cmake
+-rwxrwxrwx 1 root root   15727 Aug 14 13:47 Makefile
+-rwxrwxrwx 1 root root 1053672 Aug 14 13:47 button-test
+-rwxrwxrwx 1 root root     979 Aug 14 13:47 cmake_install.cmake
+-rwxrwxrwx 1 root root 1265044 Aug 14 13:47 drive-test
+-rwxrwxrwx 1 root root 1556972 Aug 14 13:47 ev3dev-lang-demo
+-rwxrwxrwx 1 root root 1484500 Aug 14 13:47 ev3dev-lang-test
+-rwxrwxrwx 1 root root 1151852 Aug 14 13:47 remote-control
+-rwxrwxrwx 1 root root 1100668 Aug 14 13:47 remote_control-test
+-rwxrwxrwx 1 root root 1082068 Aug 14 13:47 sound-test
+```
+
+## <a name="execution"></a>machine에서 실행시키기 
