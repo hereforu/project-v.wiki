@@ -101,8 +101,10 @@ drwxrwxrwx 1 root root    4096 Aug 14 13:47 CMakeFiles
 
 ## <a name="execution"></a>machine에서 실행시키기 
 * 일단 machine을 network에 연결시켜야 한다. Raspberry-pi는 이미 연결되어 있을 것 같고...lego mindstorm이라면 [Connecting to the Internet via USB](http://www.ev3dev.org/docs/tutorials/connecting-to-the-internet-via-usb/)를 참고하여 연결한다.
-* ssh에서 제공되는 scp를 사용하여 실행 가능한 파일들을 `home/robot` folder로 copy한다.
+* ssh에서 제공되는 scp를 사용하여 실행 가능한 파일들을 `/home/robot/` folder로 copy한다.
 
 > ###### virtual box를 사용한다면 실행 파일이 만들어지는 build 폴더를 virtual box와 windows간 공유폴더에 만들고 [winscp](https://winscp.net/eng/download.php)를 사용하면 편한 작업이 가능하다.
+
+* `chmod`를 통해 실행 권한을 주고 파일을 실행 하자!
 
 
