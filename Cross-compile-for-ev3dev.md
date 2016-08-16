@@ -1,6 +1,6 @@
-1. [brickstrap으로 해보기](https://github.com/hereforu/project-v/wiki/Cross-compile-for-ev3dev#brickstrap)
-1. [docker로 해보기](https://github.com/hereforu/project-v/wiki/Cross-compile-for-ev3dev#docker)
-1. [machine에서 실행시키기](https://github.com/hereforu/project-v/wiki/Cross-compile-for-ev3dev#execution)
+1. [brickstrap으로 해보기](#brickstrap)
+1. [docker로 해보기](#docker)
+1. [machine에서 실행시키기](#execution)
 
 ## <a name="brickstrap"></a>brickstrap으로 해보기 
 일주일전만해도 docker image가 올라오지 않아서 선택의 여지가 없었다. 물론 다른 방법이 없는 것은 아니다.
